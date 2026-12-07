@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Traditional Maori Medicines | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p strong { font-weight: 700; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+    .notes-box .gap { text-indent: 0; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+    .notes-box .notes-sub { font-weight: 700; font-style: italic; margin: 4px 0 0 4px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Traditional Maori medicines</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p>The Maori are the <span class="v b2" data-word="indigenous" data-level="b2">indigenous</span> people of the islands of New Zealand. Their traditional medicine, which is believed to date back as far as the 13th century, was a system of <span class="v b2" data-word="healing" data-level="b2">healing</span> that was passed down through the generations <span class="v b2" data-word="orally" data-level="b2">orally</span>. It <span class="v b2" data-word="comprised" data-level="b2">comprised</span> <span class="v b2" data-word="diverse" data-level="b2">diverse</span> practices and placed an <span class="v b2" data-word="emphasis" data-level="b2">emphasis</span> on the <span class="v b2" data-word="spiritual" data-level="b2">spiritual</span> dimension of health. Its practice included <span class="v b2" data-word="remedies" data-level="b2">remedies</span> made from <span class="v b1" data-word="herbs" data-level="b1">herbs</span>, and physical <span class="v b2" data-word="therapies" data-level="b2">therapies</span> such as massage to <span class="v b2" data-word="relieve" data-level="b2">relieve</span> <span class="v b2" data-word="discomfort" data-level="b2">discomfort</span> in the muscles and bones.</p>
+        <p>Maori systems for treating illness were well developed before Europeans arrived in New Zealand in the late 1700s: they had quite detailed knowledge of <span class="v b2" data-word="anatomy" data-level="b2">anatomy</span> and recognition of the healing <span class="v b2" data-word="properties" data-level="b2">properties</span> of various plants. When Europeans first visited New Zealand, the average age of death for Maori adults was around 30. However, <span class="v b2" data-word="apart from" data-level="b2">apart from</span> this, the people were fit and healthy, and <span class="v b2" data-word="troubled" data-level="b2">troubled</span> by few diseases.</p>
+        <p>Illness was often seen as <span class="v b2" data-word="spiritually" data-level="b2">spiritually</span> based. Maori saw themselves as <span class="v b2" data-word="guardians" data-level="b2">guardians</span> of the earth, and the focus of their existence was to remain at one with the natural and <span class="v c1" data-word="supernatural" data-level="c1">supernatural</span> world. Rather than a medical problem, sickness was often viewed as a <span class="v b2" data-word="symptom" data-level="b2">symptom</span> of <span class="v c1" data-word="disharmony" data-level="c1">disharmony</span> with nature.</p>
+        <p>In Maori culture, illnesses were divided into diseases of the gods (<span class="v c1" data-word="mate atua" data-level="c1">mate atua</span>) and physical diseases (<span class="v c1" data-word="mate tangata" data-level="c1">mate tangata</span>). Diseases sent by the gods were often <span class="v b2" data-word="attributed" data-level="b2">attributed</span> to attacks by <span class="v b2" data-word="evil spirits" data-level="b2">evil spirits</span>, because the person had broken a <span class="v b2" data-word="religious" data-level="b2">religious</span> rule. For instance, for Maori, places where people had died, or places where their <span class="v b2" data-word="ancestors" data-level="b2">ancestors</span> were <span class="v b1" data-word="buried" data-level="b1">buried</span> were <span class="v b2" data-word="sacred" data-level="b2">sacred</span>, so if someone took food from a river where someone had died, or took a stick from a tree that had held their ancestor's bones and placed it on a cooking fire, it was believed that the gods could <span class="v b2" data-word="punish" data-level="b2">punish</span> them for their <span class="v c1" data-word="disrespectful" data-level="c1">disrespectful</span> acts by making them sick.</p>
+        <p>More than 200 plants were used <span class="v b2" data-word="medicinally" data-level="b2">medicinally</span> by Maori. The <span class="v b1" data-word="leaves" data-level="b1">leaves</span> of the flax plant were used to treat skin <span class="v b2" data-word="infections" data-level="b2">infections</span> and food <span class="v b2" data-word="poisoning" data-level="b2">poisoning</span>, and the hard part of the leaf was also used as a <span class="v b1" data-word="splint" data-level="b1">splint</span> or brace for broken bones and injured backs. Flax fibers were used along with a sharpened stick to sew up bad <span class="v b1" data-word="cuts" data-level="b1">cuts</span>. The <span class="v b1" data-word="bark" data-level="b1">bark</span> and leaves of the pepper tree were used to <span class="v b2" data-word="heal" data-level="b2">heal</span> <span class="v b2" data-word="cuts" data-level="b2">cuts</span>, <span class="v b2" data-word="wounds" data-level="b2">wounds</span> and stomach pain. People who had toothache were <span class="v b2" data-word="instructed" data-level="b2">instructed</span> to chew the leaves of this same tree, and this was found to be of <span class="v b2" data-word="considerable" data-level="b2">considerable</span> benefit. The pepper tree was also used in vapor baths to treat people with painful joints.</p>
+        <p><span class="v b2" data-word="colonization" data-level="b2">Colonization</span> by Europeans in the 1800s had a <span class="v b2" data-word="significant" data-level="b2">significant</span> effect on traditional Maori healing. Europeans brought many new diseases with them which Maori healers had limited ability to <span class="v b2" data-word="combat" data-level="b2">combat</span>. Though Western medicine was also <span class="v b2" data-word="relatively" data-level="b2">relatively</span> <span class="v b2" data-word="ineffectual" data-level="b2">ineffectual</span> at the time, this failure still strongly affected Maori confidence in their healers. Some western <span class="v b2" data-word="missionaries" data-level="b2">missionaries</span> <span class="v b2" data-word="attributed" data-level="b2">attributed</span> the spread of disease to the fact the Maori did not believe in Christianity, and as Maori healers appeared powerless, many Maori accepted this explanation and turned to Christianity. Over time the schools of higher learning which trained healers started to close and the tradition of the Maori healer <span class="v b2" data-word="declined" data-level="b2">declined</span>.</p>
+        <p>From the late 20th century, there was renewed Maori interest in their traditional medicine. This was due to several factors. There was a <span class="v b2" data-word="resurgence" data-level="b2">resurgence</span> of all aspects of Maori culture in New Zealand. Furthermore, people started to be less trusting of Western medicine — <span class="v b2" data-word="statistics" data-level="b2">statistics</span> from the 1970s came out <span class="v b2" data-word="revealing" data-level="b2">revealing</span> that Maori health continued to be poorer than that of other New Zealanders. There were also problems with <span class="v b2" data-word="access" data-level="b2">access</span> to health care for Maori. Additionally, there is still a <span class="v c1" data-word="perceived" data-level="c1">perceived</span> lack of a spiritual dimension in Western health services today.</p>
+        <p>Although Maori today largely accept Western <span class="v b2" data-word="concepts" data-level="b2">concepts</span> of health and illness, and use the <span class="v b2" data-word="mainstream" data-level="b2">mainstream</span> health system, there is <span class="v b2" data-word="significant" data-level="b2">significant</span> demand for traditional medicine. This is true for <span class="v b2" data-word="unusual" data-level="b2">unusual</span> illnesses, or those that fail to <span class="v b2" data-word="respond" data-level="b2">respond</span> to standard medical treatment, but also for common <span class="v b2" data-word="ailments" data-level="b2">ailments</span> such as the cold and influenza.</p>
+        <p>Today's healers differ <span class="v b2" data-word="significantly" data-level="b2">significantly</span> from those of old times. Training is highly <span class="v b2" data-word="variable" data-level="b2">variable</span>, usually informal, and often less <span class="v c1" data-word="tribally bound" data-level="c1">tribally bound</span> than the <span class="v c1" data-word="rigorous" data-level="c1">rigorous</span> education of the traditional houses of higher learning. Many modern healers work in urban clinics, some alongside <span class="v b2" data-word="mainstream" data-level="b2">mainstream</span> health professionals. They <span class="v b2" data-word="experiment" data-level="b2">experiment</span>, <span class="v b2" data-word="incorporating" data-level="b2">incorporating</span> knowledge from Western and other medical systems. As a result, their modern day work has no standard system of <span class="v b2" data-word="diagnosis" data-level="b2">diagnosis</span> or widespread agreement about treatments. Despite this, many healers are recognized as having knowledge and ability that has been passed down from their ancestors. The Maori language is also seen as important by many of those receiving treatment.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: "FALSE", q2: "NOT GIVEN", q3: "NOT GIVEN", q4: "TRUE", q5: "TRUE", q6: "FALSE",
+        q7: ["rule"], q8: ["river"], q9: ["confidence"], q10: ["schools"],
+        q11: ["statistics"], q12: ["clinics"], q13: ["language"]
+    };
+    const ANS_DISPLAY = {};
+
+    const tfStatements = {
+        1: "Early Maori healers learned their skills through studying written texts.",
+        2: "The first Europeans in New Zealand were surprised by how long the Maori lived.",
+        3: "Diseases of the gods were believed to be more serious than physical diseases.",
+        4: "The leaves of the pepper tree were used to treat toothache.",
+        5: "Western religion was one reason why traditional Maori medicine became less popular.",
+        6: "Modern day Maori healers often reach the same conclusion about the type of treatment which is best."
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "Early Maori healers learned their skills through <b>studying written texts</b>.",
+            loc: "Đoạn 1, câu 2",
+            quote: "Their traditional medicine ... was a system of healing that was <b>passed down through the generations orally</b>.",
+            vi: "\"orally\" (bằng lời nói, truyền miệng) trái với \"studying written texts\" (học qua sách vở). Đáp án: <b>FALSE</b>.",
+            tip: "Biết nghĩa của \"orally\" là chìa khóa. Từ trái nghĩa của nó là \"in writing\"."
+        },
+        2: {
+            kw: "The first Europeans ... were <b>surprised</b> by <b>how long</b> the Maori lived.",
+            loc: "Đoạn 2, câu 2 và câu 3",
+            quote: "When Europeans first visited New Zealand, <b>the average age of death for Maori adults was around 30</b>. However, apart from this, the people were fit and healthy...",
+            vi: "Bài chỉ đưa ra tuổi thọ trung bình (khoảng 30), không nói người châu Âu có ngạc nhiên hay không. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Đề nói về cảm xúc (\"surprised\") của người châu Âu. Khi bài không nhắc tới cảm xúc hay thái độ đó, chọn NOT GIVEN."
+        },
+        3: {
+            kw: "Diseases of the gods were believed to be <b>more serious</b> than physical diseases.",
+            loc: "Đoạn 4, câu 1 và câu 2",
+            quote: "In Maori culture, illnesses were divided into <b>diseases of the gods (mate atua)</b> and <b>physical diseases (mate tangata)</b>. Diseases sent by the gods were often attributed to attacks by evil spirits...",
+            vi: "Bài chỉ chia bệnh thành hai loại và giải thích nguyên nhân của bệnh do thần linh. Bài không so sánh loại nào <b>nghiêm trọng hơn</b>. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Câu đề có phép so sánh (\"more serious than\"). Hãy kiểm tra bài có so sánh như vậy không trước khi chọn TRUE hay FALSE."
+        },
+        4: {
+            kw: "The <b>leaves of the pepper tree</b> were used to treat <b>toothache</b>.",
+            loc: "Đoạn 5, câu 5 và câu 6",
+            quote: "The bark and leaves of <b>the pepper tree</b> were used to heal cuts, wounds and stomach pain. <b>People who had toothache were instructed to chew the leaves of this same tree</b>, and this was found to be of considerable benefit.",
+            vi: "\"this same tree\" chính là cây tiêu (pepper tree) ở câu trước. Người đau răng được dặn nhai lá cây này và thấy rất có ích. Đáp án: <b>TRUE</b>.",
+            tip: "Bài dùng \"this same tree\" thay cho \"the pepper tree\". Hãy chú ý các từ thay thế để nối thông tin giữa hai câu."
+        },
+        5: {
+            kw: "<b>Western religion</b> was one reason why traditional Maori medicine <b>became less popular</b>.",
+            loc: "Đoạn 6, câu 4 và câu 5",
+            quote: "Some western missionaries attributed the spread of disease to the fact the Maori did not believe in Christianity, and as Maori healers appeared powerless, <b>many Maori accepted this explanation and turned to Christianity</b>. Over time ... <b>the tradition of the Maori healer declined</b>.",
+            vi: "\"Western religion\" = \"Christianity\" (đạo Thiên Chúa), do các nhà truyền giáo phương Tây đưa vào. Nhiều người Maori chuyển sang đạo này, và truyền thống chữa bệnh Maori dần suy tàn (\"declined\" ứng với \"became less popular\"). Đáp án: <b>TRUE</b>.",
+            tip: "Đề nói \"one reason\" (một trong các lý do), nên đây không cần là lý do duy nhất. Bài còn nêu lý do khác là thầy thuốc Maori không chữa được các bệnh mới."
+        },
+        6: {
+            kw: "Modern day Maori healers <b>often reach the same conclusion</b> about the type of treatment which is best.",
+            loc: "Đoạn 9, câu 4",
+            quote: "As a result, their modern day work has <b>no standard system of diagnosis or widespread agreement about treatments</b>.",
+            vi: "\"reach the same conclusion about the type of treatment\" (thống nhất về cách chữa) trái với \"no ... widespread agreement about treatments\" (không có sự đồng thuận rộng rãi về cách chữa). Đáp án: <b>FALSE</b>.",
+            tip: "Lý do nằm ở câu trước: mỗi thầy thuốc tự thử nghiệm và kết hợp kiến thức từ nhiều hệ thống y học khác nhau."
+        },
+        7: {
+            kw: "caused by <b>disobeying</b> a spiritual ______",
+            loc: "Đoạn 4, câu 2",
+            quote: "Diseases sent by the gods were often attributed to attacks by evil spirits, because the person <b>had broken a religious rule</b>.",
+            vi: "\"disobeying\" (không tuân theo) = \"had broken\" (đã phá vỡ). \"spiritual\" = \"religious\". Đáp án: <b>rule</b> (luật lệ, quy định).",
+            tip: "Đề đã thay \"religious\" bằng \"spiritual\", nên chỉ điền danh từ phía sau: \"rule\"."
+        },
+        8: {
+            kw: "eating food from a <b>sacred</b> ______ or burning sacred wood",
+            loc: "Đoạn 4, câu 3",
+            quote: "...places where people had died ... were sacred, so if someone <b>took food from a river where someone had died</b>, or took a stick from a tree that had held their ancestor's bones and placed it on a cooking fire...",
+            vi: "\"eating food from a sacred ___\" ứng với \"took food from a river where someone had died\" (nơi có người chết là nơi linh thiêng). \"burning sacred wood\" ứng với vế sau về cành cây đặt vào bếp lửa. Đáp án: <b>river</b> (con sông).",
+            tip: "Không điền \"tree\": cái cây liên quan tới vế \"burning sacred wood\", còn thức ăn được lấy từ dòng sông."
+        },
+        9: {
+            kw: "the Maori people <b>lost</b> ______ <b>in them</b>",
+            loc: "Đoạn 6, câu 3",
+            quote: "Though Western medicine was also relatively ineffectual at the time, this failure still <b>strongly affected Maori confidence in their healers</b>.",
+            vi: "\"lost ___ in them\" ứng với \"strongly affected Maori confidence in their healers\" (ảnh hưởng nặng tới niềm tin của người Maori vào các thầy thuốc). Đáp án: <b>confidence</b> (niềm tin).",
+            tip: "Cụm \"confidence in someone\" (tin tưởng ai đó) khớp với \"in them\" trong đề."
+        },
+        10: {
+            kw: "the ______ for Maori healing <b>began shutting down</b>",
+            loc: "Đoạn 6, câu cuối",
+            quote: "Over time <b>the schools of higher learning which trained healers started to close</b> and the tradition of the Maori healer declined.",
+            vi: "\"began shutting down\" = \"started to close\" (bắt đầu đóng cửa). Nơi đào tạo thầy thuốc là <b>schools</b> (các trường).",
+            tip: "Đề chỉ cho một từ, nên ghi \"schools\", không ghi \"schools of higher learning\"."
+        },
+        11: {
+            kw: "<b>Published</b> ______ <b>showed</b> that Maori were not as healthy as Europeans",
+            loc: "Đoạn 7, câu 4",
+            quote: "...<b>statistics from the 1970s came out revealing that Maori health continued to be poorer than that of other New Zealanders</b>.",
+            vi: "\"published\" = \"came out\" (được công bố). \"showed\" = \"revealing\". \"not as healthy as\" = \"poorer than\". Đáp án: <b>statistics</b> (số liệu thống kê).",
+            tip: "Mốc \"1970s\" trong ghi chú giúp định vị nhanh câu chứa đáp án."
+        },
+        12: {
+            kw: "<b>working with Western doctors</b> in ______ <b>in cities</b>",
+            loc: "Đoạn 9, câu 3",
+            quote: "Many modern healers <b>work in urban clinics</b>, some <b>alongside mainstream health professionals</b>.",
+            vi: "\"in cities\" = \"urban\" (thuộc đô thị). \"working with Western doctors\" = \"alongside mainstream health professionals\". Nơi làm việc là <b>clinics</b> (phòng khám).",
+            tip: "Viết số nhiều \"clinics\" như trong bài."
+        },
+        13: {
+            kw: "<b>Many patients appreciate</b> the fact that the Maori ______ is used by healers",
+            loc: "Đoạn 9, câu cuối",
+            quote: "<b>The Maori language is also seen as important by many of those receiving treatment</b>.",
+            vi: "\"many patients\" = \"many of those receiving treatment\" (nhiều người được chữa bệnh). \"appreciate\" (coi trọng) ứng với \"is seen as important\". Đáp án: <b>language</b> (ngôn ngữ).",
+            tip: ""
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 6 ? 'tf' : 'gap';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.;:!?'"’]/g, '').replace(/(\d),(\d)/g, '$1$2');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'tf') return user[`q${n}`] === CORRECT[`q${n}`];
+        return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const yours = raw ? esc(raw) : "(bỏ trống)";
+        const key = CORRECT['q' + n];
+        const ans = ANS_DISPLAY[n] || (Array.isArray(key) ? key[0] : key);
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${yours}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = (n, w) => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${w ? `style="width:${w}px"` : ''} ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-tf">
+            <h2>Questions 1–6</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in the reading passage?</p>
+                <p>In boxes 1–6 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 1; n <= 6; n++) {
+            const sel = user[`q${n}`];
+            html += `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${tfStatements[n]}</div>
+                <div class="tf-options">
+                    ${["TRUE", "FALSE", "NOT GIVEN"].map(v => `
+                    <label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${v}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+        }
+        html += `</div>
+
+        <div class="q-block" id="block-gap">
+            <h2>Questions 7–13</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 7–13 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>A short history of Maori healing</h3>
+                <h4>Pre-European arrival</h4>
+                <ul>
+                    <li>Maori were using plant-based remedies, as well as treatment including massage</li>
+                    <li>Diseases sent from the gods were thought to be caused by disobeying a spiritual ${gapInput(7)}</li>
+                    <li>Sickness could be attributed to eating food from a sacred ${gapInput(8)} or burning sacred wood</li>
+                </ul>
+                <h4>After European arrival</h4>
+                <div class="notes-sub">1800s</div>
+                <ul>
+                    <li>The inability of Maori healers to cure new diseases meant the Maori people lost ${gapInput(9)} in them</li>
+                    <li>Eventually the ${gapInput(10)} for Maori healing began shutting down</li>
+                </ul>
+                <div class="notes-sub">1970s</div>
+                <ul>
+                    <li>Published ${gapInput(11)} showed that Maori were not as healthy as Europeans</li>
+                </ul>
+                <div class="notes-sub">2000s</div>
+                <ul>
+                    <li>Maori healers can be seen working with Western doctors in ${gapInput(12)} in cities</li>
+                    <li>Many patients appreciate the fact that the Maori ${gapInput(13)} is used by healers</li>
+                </ul>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 7–13</div>
+            ${[7, 8, 9, 10, 11, 12, 13].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Radio (1–6)
+        for (let n = 1; n <= 6; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                document.querySelectorAll('.tf-item').forEach(it => it.classList.toggle('active', it.id === `q-${n}`));
+                updateNav();
+            }));
+        }
+        // Ô điền từ (7–13)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'tf') {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        document.getElementById('gapExpTitle').classList.add('show');
+        document.querySelectorAll('.tf-item.active').forEach(it => it.classList.remove('active'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "indigenous", lvl: "b2", en: "native to a place", vn: "Bản địa", syn: "native, autochthonous", ipa: "/ɪnˈdɪdʒ.ɪ.nəs/" },
+        { w: "healing", lvl: "b2", en: "process of becoming healthy", vn: "Chữa lành", syn: "curing, recovery", ipa: "/ˈhiː.lɪŋ/" },
+        { w: "orally", lvl: "b2", en: "spoken rather than written", vn: "Bằng miệng", syn: "verbally, by word of mouth", ipa: "/ˈɔː.rə.li/" },
+        { w: "comprised", lvl: "b2", en: "consisted of", vn: "Bao gồm", syn: "included, contained", ipa: "/kəmˈpraɪzd/" },
+        { w: "diverse", lvl: "b2", en: "varied", vn: "Đa dạng", syn: "varied, assorted", ipa: "/daɪˈvɜːs/" },
+        { w: "emphasis", lvl: "b2", en: "special importance", vn: "Sự nhấn mạnh", syn: "stress, priority", ipa: "/ˈem.fə.sɪs/" },
+        { w: "spiritual", lvl: "b2", en: "relating to the soul", vn: "Thuộc tinh thần", syn: "religious, sacred", ipa: "/ˈspɪr.ɪ.tʃu.əl/" },
+        { w: "remedies", lvl: "b2", en: "treatments to cure", vn: "Phương thuốc", syn: "cures, therapies", ipa: "/ˈrem.ə.diz/" },
+        { w: "herbs", lvl: "b1", en: "plants used for medicine", vn: "Thảo mộc", syn: "botanicals", ipa: "/hɜːbz/" },
+        { w: "therapies", lvl: "b2", en: "treatments for illness", vn: "Liệu pháp", syn: "treatments, remedies", ipa: "/ˈθer.ə.piz/" },
+        { w: "relieve", lvl: "b2", en: "reduce pain", vn: "Làm giảm", syn: "alleviate, ease", ipa: "/rɪˈliːv/" },
+        { w: "discomfort", lvl: "b2", en: "slight pain", vn: "Khó chịu", syn: "soreness", ipa: "/dɪsˈkʌm.fət/" },
+        { w: "anatomy", lvl: "b2", en: "body structure", vn: "Giải phẫu", syn: "physique", ipa: "/əˈnæt.ə.mi/" },
+        { w: "properties", lvl: "b2", en: "characteristics", vn: "Đặc tính", syn: "qualities", ipa: "/ˈprɒp.ə.tiz/" },
+        { w: "apart from", lvl: "b2", en: "except for", vn: "Ngoại trừ", syn: "except, aside from", ipa: "phrase" },
+        { w: "troubled", lvl: "b2", en: "affected by problems", vn: "Gặp rắc rối", syn: "bothered", ipa: "/ˈtrʌb.əld/" },
+        { w: "spiritually", lvl: "b2", en: "in a spiritual manner", vn: "Về mặt tinh thần", syn: "religiously", ipa: "/ˈspɪr.ɪ.tʃu.ə.li/" },
+        { w: "guardians", lvl: "b2", en: "protectors", vn: "Người bảo vệ", syn: "caretakers", ipa: "/ˈɡɑː.di.ənz/" },
+        { w: "supernatural", lvl: "c1", en: "beyond natural laws", vn: "Siêu nhiên", syn: "paranormal", ipa: "/ˌsuː.pəˈnætʃ.ər.əl/" },
+        { w: "symptom", lvl: "b2", en: "sign of illness", vn: "Triệu chứng", syn: "indication", ipa: "/ˈsɪmp.təm/" },
+        { w: "disharmony", lvl: "c1", en: "lack of harmony", vn: "Sự bất hòa", syn: "discord", ipa: "/dɪsˈhɑː.mə.ni/" },
+        { w: "mate atua", lvl: "c1", en: "diseases of the gods", vn: "Bệnh do thần linh", syn: "divine diseases", ipa: "Maori term" },
+        { w: "mate tangata", lvl: "c1", en: "physical diseases", vn: "Bệnh thể xác", syn: "human diseases", ipa: "Maori term" },
+        { w: "attributed", lvl: "b2", en: "credited to a cause", vn: "Quy cho", syn: "ascribed", ipa: "/əˈtrɪb.juː.tɪd/" },
+        { w: "evil spirits", lvl: "b2", en: "malevolent supernatural beings", vn: "Tà linh", syn: "demons", ipa: "phrase" },
+        { w: "religious", lvl: "b2", en: "relating to faith", vn: "Tôn giáo", syn: "spiritual", ipa: "/rɪˈlɪdʒ.əs/" },
+        { w: "ancestors", lvl: "b2", en: "forefathers", vn: "Tổ tiên", syn: "forebears", ipa: "/ˈæn.ses.təz/" },
+        { w: "buried", lvl: "b1", en: "placed in a grave", vn: "Chôn cất", syn: "interred", ipa: "/ˈber.id/" },
+        { w: "sacred", lvl: "b2", en: "holy", vn: "Linh thiêng", syn: "revered", ipa: "/ˈseɪ.krɪd/" },
+        { w: "punish", lvl: "b2", en: "inflict penalty", vn: "Trừng phạt", syn: "discipline", ipa: "/ˈpʌn.ɪʃ/" },
+        { w: "disrespectful", lvl: "c1", en: "showing lack of respect", vn: "Thiếu tôn trọng", syn: "rude", ipa: "/ˌdɪs.rɪˈspekt.fəl/" },
+        { w: "medicinally", lvl: "b2", en: "for healing purposes", vn: "Theo cách dược liệu", syn: "therapeutically", ipa: "/məˈdɪs.ɪ.nə.li/" },
+        { w: "leaves", lvl: "b1", en: "flat parts of a plant", vn: "Lá cây", syn: "foliage", ipa: "/liːvz/" },
+        { w: "infections", lvl: "b2", en: "diseases caused by germs", vn: "Nhiễm trùng", syn: "contaminations", ipa: "/ɪnˈfek.ʃənz/" },
+        { w: "poisoning", lvl: "b2", en: "harm by poison", vn: "Ngộ độc", syn: "toxicity", ipa: "/ˈpɔɪ.zən.ɪŋ/" },
+        { w: "splint", lvl: "b1", en: "support for broken bone", vn: "Nẹp", syn: "brace", ipa: "/splɪnt/" },
+        { w: "cuts", lvl: "b1", en: "open wounds", vn: "Vết cắt", syn: "lacerations", ipa: "/kʌts/" },
+        { w: "bark", lvl: "b1", en: "outer layer of tree", vn: "Vỏ cây", syn: "rind", ipa: "/bɑːk/" },
+        { w: "heal", lvl: "b2", en: "become healthy again", vn: "Lành", syn: "cure", ipa: "/hiːl/" },
+        { w: "wounds", lvl: "b2", en: "injuries", vn: "Vết thương", syn: "injuries", ipa: "/wuːndz/" },
+        { w: "instructed", lvl: "b2", en: "told to do", vn: "Hướng dẫn", syn: "directed", ipa: "/ɪnˈstrʌk.tɪd/" },
+        { w: "considerable", lvl: "b2", en: "great in amount", vn: "Đáng kể", syn: "substantial", ipa: "/kənˈsɪd.ər.ə.bəl/" },
+        { w: "colonization", lvl: "b2", en: "settling and controlling", vn: "Sự thuộc địa", syn: "settlement", ipa: "/ˌkɒl.ə.naɪˈzeɪ.ʃən/" },
+        { w: "significant", lvl: "b2", en: "important", vn: "Đáng kể", syn: "major", ipa: "/sɪɡˈnɪf.ɪ.kənt/" },
+        { w: "combat", lvl: "b2", en: "fight against", vn: "Chống lại", syn: "oppose", ipa: "/ˈkɒm.bæt/" },
+        { w: "relatively", lvl: "b2", en: "in comparison", vn: "Tương đối", syn: "comparatively", ipa: "/ˈrel.ə.tɪv.li/" },
+        { w: "ineffectual", lvl: "b2", en: "not producing effect", vn: "Không hiệu quả", syn: "ineffective", ipa: "/ˌɪn.ɪˈfek.tʃu.əl/" },
+        { w: "missionaries", lvl: "b2", en: "religious teachers", vn: "Nhà truyền giáo", syn: "evangelists", ipa: "/ˈmɪʃ.ən.er.iz/" },
+        { w: "declined", lvl: "b2", en: "decreased", vn: "Suy giảm", syn: "waned", ipa: "/dɪˈklaɪnd/" },
+        { w: "resurgence", lvl: "b2", en: "renewed growth", vn: "Sự hồi sinh", syn: "revival", ipa: "/rɪˈsɜː.dʒəns/" },
+        { w: "statistics", lvl: "b2", en: "numerical data", vn: "Thống kê", syn: "figures", ipa: "/stəˈtɪs.tɪks/" },
+        { w: "revealing", lvl: "b2", en: "showing or disclosing", vn: "Tiết lộ", syn: "disclosing", ipa: "/rɪˈviː.lɪŋ/" },
+        { w: "access", lvl: "b2", en: "ability to use", vn: "Tiếp cận", syn: "entry", ipa: "/ˈæk.ses/" },
+        { w: "perceived", lvl: "c1", en: "regarded", vn: "Được nhận thức", syn: "observed", ipa: "/pəˈsiːvd/" },
+        { w: "concepts", lvl: "b2", en: "abstract ideas", vn: "Khái niệm", syn: "notions", ipa: "/ˈkɒn.septs/" },
+        { w: "mainstream", lvl: "b2", en: "conventional", vn: "Dòng chính", syn: "normal", ipa: "/ˈmeɪn.striːm/" },
+        { w: "unusual", lvl: "b2", en: "rare", vn: "Bất thường", syn: "exceptional", ipa: "/ʌnˈjuː.ʒu.əl/" },
+        { w: "respond", lvl: "b2", en: "react", vn: "Phản ứng", syn: "reply", ipa: "/rɪˈspɒnd/" },
+        { w: "ailments", lvl: "b2", en: "minor illnesses", vn: "Bệnh tật", syn: "disorders", ipa: "/ˈeɪl.mənts/" },
+        { w: "significantly", lvl: "b2", en: "to a great extent", vn: "Đáng kể", syn: "markedly", ipa: "/sɪɡˈnɪf.ɪ.kənt.li/" },
+        { w: "variable", lvl: "b2", en: "changeable", vn: "Biến đổi", syn: "fluctuating", ipa: "/ˈveə.ri.ə.bəl/" },
+        { w: "tribally bound", lvl: "c1", en: "closely connected to a tribe", vn: "Gắn bó với bộ lạc", syn: "clan-based", ipa: "phrase" },
+        { w: "rigorous", lvl: "c1", en: "thorough and strict", vn: "Nghiêm ngặt", syn: "demanding", ipa: "/ˈrɪɡ.ər.əs/" },
+        { w: "experiment", lvl: "b2", en: "try new ideas", vn: "Thử nghiệm", syn: "test", ipa: "/ɪkˈsper.ɪ.ment/" },
+        { w: "incorporating", lvl: "b2", en: "including as part", vn: "Kết hợp", syn: "integrating", ipa: "/ɪnˈkɔː.pə.reɪ.tɪŋ/" },
+        { w: "diagnosis", lvl: "b2", en: "identification of illness", vn: "Chẩn đoán", syn: "analysis", ipa: "/ˌdaɪ.əɡˈnəʊ.sɪs/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
